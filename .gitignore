@@ -1,0 +1,4 @@
+out/
+*.class
+ranking.json
+ranking-solid.json
