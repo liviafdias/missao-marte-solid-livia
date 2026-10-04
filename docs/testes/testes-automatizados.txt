@@ -1,0 +1,88 @@
+
+[LSP: subclasses usadas como Passageiro]
+  OK    pontos 10 + 15 + 20 = 45 (valores do original)
+  OK    símbolos P, E, T
+  OK    tipo do Engenheiro
+
+[Nave: movimento e limites]
+  OK    começa em (0,0)
+  OK    CIMA diminui Y (tecla w do original)
+  OK    não passa do limite superior
+  OK    não passa do limite direito
+  OK    lista de passageiros a bordo é somente leitura
+
+[Inimigo: 10.000 movimentos aleatórios]
+  OK    permanece dentro dos limites
+
+[Missao: embarque e capacidade]
+  OK    encontra passageiro na posição
+  OK    primeiro embarque aceito
+  OK    segundo embarque recusado (nave cheia)
+  OK    passageiro recusado continua no mapa
+
+[Colisão e vidas]
+  OK    colisão gera evento COLISAO
+  OK    restam 2 vidas
+  OK    terceira colisão destrói a nave
+  OK    partida encerrada
+
+[GameSession: vitória]
+  OK    embarque gera PASSAGEIRO_EMBARCADO
+  OK    embarque pede retorno à plataforma
+  OK    voltar a (0,0) gera MISSAO_CUMPRIDA
+  OK    pontuação 20 - 1 + 10 - 1 = 28
+  OK    2 movimentos
+  OK    vitória encerra a partida
+  OK    registro com nome, pontos e passageiros
+  OK    data no formato aaaa-mm-dd hh:mm:ss
+
+[GameSession: sem passageiro na posição]
+  OK    evento SEM_PASSAGEIRO
+  OK    embarcar não consome ponto
+
+[GameSession: combustível]
+  OK    acaba após 15 movimentos no Difícil
+  OK    evento COMBUSTIVEL_ESGOTADO
+
+[MissionGenerator]
+  OK    Fácil: quantidades corretas
+  OK    Fácil: nave com capacidade 5
+  OK    Fácil: ninguém sobre a nave nem sobreposto
+  OK    Médio: quantidades corretas
+  OK    Médio: nave com capacidade 5
+  OK    Médio: ninguém sobre a nave nem sobreposto
+  OK    Difícil: quantidades corretas
+  OK    Difícil: nave com capacidade 5
+  OK    Difícil: ninguém sobre a nave nem sobreposto
+  OK    sequência Professor, Engenheiro, Professor, Engenheiro, Astronauta
+
+[RankingService com MemoryRankingRepository (DIP)]
+  OK    ranking vazio
+  OK    pontuação zero não entra
+  OK    5 registros
+  OK    ordenado do maior para o menor
+  OK    recorde é 50
+  OK    10 não entra com Top 5 cheio
+  OK    35 entra
+  OK    continua com 5 e o 10 saiu
+  OK    reset limpa o ranking
+
+[JsonRankingRepository]
+  OK    lê arquivo gravado pelo jogo original
+  OK    grava no mesmo formato do original
+  OK    limpar apaga o arquivo
+
+[ConsoleInput: teclas]
+  OK    w = CIMA
+  OK    s = BAIXO
+  OK    a = ESQUERDA
+  OK    d = DIREITA
+  OK    c não é direção
+
+[Dificuldade]
+  OK    aceita acento
+  OK    valor desconhecido vira Médio
+  OK    pontuação inicial 30/20/15
+  OK    exibição com acento
+
+60 verificações, 0 falha(s)

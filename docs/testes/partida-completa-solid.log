@@ -1,0 +1,407 @@
+================================================================
+          MISSÃO MARTE UNIFOR - VERSÃO 10.0 (SOLID)             
+================================================================
+  Pilote sua nave, salve os passageiros e desvie dos perigos!   
+================================================================
+
+--- MENU PRINCIPAL ---
+1. Iniciar Nova Missão
+2. Visualizar Ranking Top 5
+3. Resetar Histórico de Ranking
+4. Sair do Jogo
+----------------------
+Escolha uma opção: 1
+
+Digite o nome do piloto: Bot SOLID
+Escolha a Dificuldade (facil/medio/dificil): facil
+Tamanho do mapa (ex: 5 para mapa de -5 a +5): 2
+
+Iniciando missão na dificuldade Fácil...
+Pressione Enter para decolar!
+
+
+Mapa da Missão (Pontos: 30) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  X  .  .  #  .
+ -1|  P  .  .  P  .
+  0|  .  .  @  .  .
+  1|  E  .  .  .  .
+  2|  .  .  .  E  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+ - Eng. Rosa (Engenheiro) em (-2,1)
+ - Dr. Lima (Professor) em (1,-1)
+ - Eng. Carlos (Engenheiro) em (1,2)
+Nave em (0,0) | Pontos: 30 | Vidas: 3 | A bordo: 0/5 | Restantes: 4
+Comando (w/s/a/d/c/q): w
+
+Mapa da Missão (Pontos: 29) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  P  .  @  P  .
+  0|  .  .  L  .  .
+  1|  E  .  .  .  .
+  2|  .  .  .  E  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+ - Eng. Rosa (Engenheiro) em (-2,1)
+ - Dr. Lima (Professor) em (1,-1)
+ - Eng. Carlos (Engenheiro) em (1,2)
+Nave em (0,-1) | Pontos: 29 | Vidas: 3 | A bordo: 0/5 | Restantes: 4
+Comando (w/s/a/d/c/q): d
+
+Mapa da Missão (Pontos: 28) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  P  .  .  @  .
+  0|  .  .  L  .  .
+  1|  E  .  .  .  .
+  2|  .  .  .  E  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+ - Eng. Rosa (Engenheiro) em (-2,1)
+ - Dr. Lima (Professor) em (1,-1)
+ - Eng. Carlos (Engenheiro) em (1,2)
+Nave em (1,-1) | Pontos: 28 | Vidas: 3 | A bordo: 0/5 | Restantes: 4
+Comando (w/s/a/d/c/q): c
+Passageiro Dr. Lima embarcado com sucesso! +10 pontos!
+
+Mapa da Missão (Pontos: 38) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  P  .  .  @  .
+  0|  X  .  L  .  .
+  1|  E  .  .  .  .
+  2|  .  .  .  E  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+ - Eng. Rosa (Engenheiro) em (-2,1)
+ - Eng. Carlos (Engenheiro) em (1,2)
+Nave em (1,-1) | Pontos: 38 | Vidas: 3 | A bordo: 1/5 | Restantes: 3
+Comando (w/s/a/d/c/q): s
+
+Mapa da Missão (Pontos: 37) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  P  .  .  .  .
+  0|  .  .  L  @  .
+  1|  E  .  .  .  .
+  2|  .  .  .  E  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+ - Eng. Rosa (Engenheiro) em (-2,1)
+ - Eng. Carlos (Engenheiro) em (1,2)
+Nave em (1,0) | Pontos: 37 | Vidas: 3 | A bordo: 1/5 | Restantes: 3
+Comando (w/s/a/d/c/q): s
+
+Mapa da Missão (Pontos: 36) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  P  .  .  .  .
+  0|  .  .  L  .  .
+  1|  E  .  .  @  .
+  2|  .  .  .  E  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+ - Eng. Rosa (Engenheiro) em (-2,1)
+ - Eng. Carlos (Engenheiro) em (1,2)
+Nave em (1,1) | Pontos: 36 | Vidas: 3 | A bordo: 1/5 | Restantes: 3
+Comando (w/s/a/d/c/q): s
+
+Mapa da Missão (Pontos: 35) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  P  .  .  .  .
+  0|  .  .  L  .  .
+  1|  E  .  .  .  .
+  2|  .  .  .  @  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+ - Eng. Rosa (Engenheiro) em (-2,1)
+ - Eng. Carlos (Engenheiro) em (1,2)
+Nave em (1,2) | Pontos: 35 | Vidas: 3 | A bordo: 1/5 | Restantes: 3
+Comando (w/s/a/d/c/q): c
+Passageiro Eng. Carlos embarcado com sucesso! +15 pontos!
+
+Mapa da Missão (Pontos: 50) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  X  .  .  #  .
+ -1|  P  .  .  .  .
+  0|  .  .  L  .  .
+  1|  E  .  .  .  .
+  2|  .  .  .  @  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+ - Eng. Rosa (Engenheiro) em (-2,1)
+Nave em (1,2) | Pontos: 50 | Vidas: 3 | A bordo: 2/5 | Restantes: 2
+Comando (w/s/a/d/c/q): w
+
+Mapa da Missão (Pontos: 49) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  X  .  .  #  .
+ -1|  P  .  .  .  .
+  0|  .  .  L  .  .
+  1|  E  .  .  @  .
+  2|  .  .  .  .  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+ - Eng. Rosa (Engenheiro) em (-2,1)
+Nave em (1,1) | Pontos: 49 | Vidas: 3 | A bordo: 2/5 | Restantes: 2
+Comando (w/s/a/d/c/q): a
+
+Mapa da Missão (Pontos: 48) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  X  .  .  #  .
+ -1|  P  .  .  .  .
+  0|  .  .  L  .  .
+  1|  E  .  @  .  .
+  2|  .  .  .  .  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+ - Eng. Rosa (Engenheiro) em (-2,1)
+Nave em (0,1) | Pontos: 48 | Vidas: 3 | A bordo: 2/5 | Restantes: 2
+Comando (w/s/a/d/c/q): a
+
+Mapa da Missão (Pontos: 47) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  P  .  .  .  .
+  0|  .  .  L  .  .
+  1|  E  @  .  .  .
+  2|  .  .  .  .  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+ - Eng. Rosa (Engenheiro) em (-2,1)
+Nave em (-1,1) | Pontos: 47 | Vidas: 3 | A bordo: 2/5 | Restantes: 2
+Comando (w/s/a/d/c/q): a
+
+Mapa da Missão (Pontos: 46) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  P  .  .  .  .
+  0|  X  .  L  .  .
+  1|  @  .  .  .  .
+  2|  .  .  .  .  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+ - Eng. Rosa (Engenheiro) em (-2,1)
+Nave em (-2,1) | Pontos: 46 | Vidas: 3 | A bordo: 2/5 | Restantes: 2
+Comando (w/s/a/d/c/q): c
+Passageiro Eng. Rosa embarcado com sucesso! +15 pontos!
+Alerta! Colisão detectada! Vidas restantes: 2
+
+Mapa da Missão (Pontos: 61) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  P  .  .  .  .
+  0|  .  .  L  .  .
+  1|  @  .  .  .  .
+  2|  .  .  .  .  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+Nave em (-2,1) | Pontos: 61 | Vidas: 2 | A bordo: 3/5 | Restantes: 1
+Comando (w/s/a/d/c/q): w
+
+Mapa da Missão (Pontos: 60) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  P  .  .  .  .
+  0|  @  .  L  .  .
+  1|  .  X  .  .  .
+  2|  .  .  .  .  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+Nave em (-2,0) | Pontos: 60 | Vidas: 2 | A bordo: 3/5 | Restantes: 1
+Comando (w/s/a/d/c/q): w
+
+Mapa da Missão (Pontos: 59) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  @  .  .  .  .
+  0|  .  .  L  .  .
+  1|  X  .  .  .  .
+  2|  .  .  .  .  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+ - Dr. Silva (Professor) em (-2,-1)
+Nave em (-2,-1) | Pontos: 59 | Vidas: 2 | A bordo: 3/5 | Restantes: 1
+Comando (w/s/a/d/c/q): c
+Passageiro Dr. Silva embarcado com sucesso! +10 pontos!
+✨ ALERTA: Todos os passageiros resgatados! Retorne para a Plataforma de Pouso 'L' em (0,0) para completar a missão.
+
+Mapa da Missão (Pontos: 69) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  @  .  .  .  .
+  0|  X  .  L  .  .
+  1|  .  .  .  .  .
+  2|  .  .  .  .  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+Nave em (-2,-1) | Pontos: 69 | Vidas: 2 | A bordo: 4/5 | Restantes: 0
+Comando (w/s/a/d/c/q): d
+✨ ALERTA: Todos os passageiros resgatados! Retorne para a Plataforma de Pouso 'L' em (0,0) para completar a missão.
+
+Mapa da Missão (Pontos: 68) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  .  @  .  .  .
+  0|  .  X  L  .  .
+  1|  .  .  .  .  .
+  2|  .  .  .  .  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+Nave em (-1,-1) | Pontos: 68 | Vidas: 2 | A bordo: 4/5 | Restantes: 0
+Comando (w/s/a/d/c/q): d
+✨ ALERTA: Todos os passageiros resgatados! Retorne para a Plataforma de Pouso 'L' em (0,0) para completar a missão.
+
+Mapa da Missão (Pontos: 67) - Piloto: Bot SOLID
+     -2 -1  0  1  2
+     __ __ __ __ __
+ -2|  .  .  .  #  .
+ -1|  .  .  @  .  .
+  0|  .  .  L  .  .
+  1|  .  X  .  .  .
+  2|  .  .  .  .  .
+Legenda: @=Nave, P=Professor, E=Engenheiro, T=Astronauta, #=Asteroide, X=Inimigo, L=Plataforma de Pouso, .=Vazio
+Comandos: w/s/a/d (mover), c (embarcar), q (sair)
+Passageiros na superfície marciana:
+Nave em (0,-1) | Pontos: 67 | Vidas: 2 | A bordo: 4/5 | Restantes: 0
+Comando (w/s/a/d/c/q): s
+
+================================================================
+🚀 DECOLAGEM AUTORIZADA! Nave acoplada à plataforma em (0,0).
+Retornando à órbita marciana com todos os passageiros. Missão cumprida!
+================================================================
+Estatísticas da Partida:
+ - Pontuação Final: 66 pontos
+ - Movimentos Efetuados: 14
+ - Tempo de Jogo: 0 segundos
+ - Passageiros Resgatados: 4
+================================================================
+Parabéns! Você entrou para o Top 5 de pilotos!
+
+--- MENU PRINCIPAL ---
+1. Iniciar Nova Missão
+2. Visualizar Ranking Top 5
+3. Resetar Histórico de Ranking
+4. Sair do Jogo
+----------------------
+Escolha uma opção: 2
+
+====== RANKING TOP 5 PILOTOS ======
+1. Bot SOLID - 66 pts | Dificuldade: Fácil | Coletados: 4 | Tempo: 0s | 2026-10-04 12:31:29
+===================================
+
+--- MENU PRINCIPAL ---
+1. Iniciar Nova Missão
+2. Visualizar Ranking Top 5
+3. Resetar Histórico de Ranking
+4. Sair do Jogo
+----------------------
+Escolha uma opção: 3
+Você realmente deseja limpar o histórico de ranking? (s/n): n
+Operação cancelada.
+
+--- MENU PRINCIPAL ---
+1. Iniciar Nova Missão
+2. Visualizar Ranking Top 5
+3. Resetar Histórico de Ranking
+4. Sair do Jogo
+----------------------
+Escolha uma opção: 2
+
+====== RANKING TOP 5 PILOTOS ======
+1. Bot SOLID - 66 pts | Dificuldade: Fácil | Coletados: 4 | Tempo: 0s | 2026-10-04 12:31:29
+===================================
+
+--- MENU PRINCIPAL ---
+1. Iniciar Nova Missão
+2. Visualizar Ranking Top 5
+3. Resetar Histórico de Ranking
+4. Sair do Jogo
+----------------------
+Escolha uma opção: 3
+Você realmente deseja limpar o histórico de ranking? (s/n): s
+Ranking resetado com sucesso!
+
+--- MENU PRINCIPAL ---
+1. Iniciar Nova Missão
+2. Visualizar Ranking Top 5
+3. Resetar Histórico de Ranking
+4. Sair do Jogo
+----------------------
+Escolha uma opção: 2
+
+====== RANKING TOP 5 PILOTOS ======
+ - Nenhum registro encontrado. Seja o primeiro a jogar!
+===================================
+
+--- MENU PRINCIPAL ---
+1. Iniciar Nova Missão
+2. Visualizar Ranking Top 5
+3. Resetar Histórico de Ranking
+4. Sair do Jogo
+----------------------
+Escolha uma opção: 9
+Opção inválida. Tente novamente.
+
+--- MENU PRINCIPAL ---
+1. Iniciar Nova Missão
+2. Visualizar Ranking Top 5
+3. Resetar Histórico de Ranking
+4. Sair do Jogo
+----------------------
+Escolha uma opção: 4
+
+Obrigado por jogar a Missão Marte Unifor!
+
+[exit code do java: 0]
