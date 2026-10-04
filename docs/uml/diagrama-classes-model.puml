@@ -1,0 +1,224 @@
+@startuml diagrama-classes-model
+' Diagrama de classes do domínio — pacote solidexercicio10.model
+' Missão Marte Unifor — refatoração SOLID
+set separator none
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #444444
+  ArrowColor #444444
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #B8A060
+}
+hide empty members
+
+title solidexercicio10.model — Diagrama de classes do domínio
+
+package "solidexercicio10.model" {
+
+  interface Coordinates <<interface>> {
+    + getX() : int
+    + getY() : int
+  }
+
+  interface Move <<interface>> {
+    + mover(direcao : Direction, limites : MapLimits) : void
+  }
+
+  abstract class MapGrid {
+    # x : int
+    # y : int
+    # MapGrid(x : int, y : int)
+    + getX() : int
+    + getY() : int
+    + estaEm(x : int, y : int) : boolean
+    + colideCom(outro : Coordinates) : boolean
+    + {abstract} getSimbolo() : char
+  }
+
+  abstract class Passageiro {
+    - nome : String
+    - tipo : String
+    # Passageiro(nome : String, tipo : String, x : int, y : int)
+    + getNome() : String
+    + getTipo() : String
+    + {abstract} getPontuacao() : int
+  }
+
+  class Professor {
+    + getPontuacao() : int → 10
+    + getSimbolo() : char → 'P'
+  }
+
+  class Engenheiro {
+    + getPontuacao() : int → 15
+    + getSimbolo() : char → 'E'
+  }
+
+  class Astronauta {
+    + getPontuacao() : int → 20
+    + getSimbolo() : char → 'T'
+  }
+
+  class Asteroide {
+    + getSimbolo() : char → '#'
+  }
+
+  class Inimigo {
+    + mover(direcao : Direction, limites : MapLimits) : void
+    + getSimbolo() : char → 'X'
+  }
+
+  class Nave {
+    - id : String
+    - capacidade : int
+    - vidas : int = 3
+    - passageiros : List<Passageiro>
+    + Nave(id : String, capacidade : int)
+    + mover(direcao : Direction, limites : MapLimits) : void
+    + embarcar(p : Passageiro) : boolean
+    + perderVida() : void
+    + estaDestruida() : boolean
+    + getId() : String
+    + getVidas() : int
+    + getCapacidade() : int
+    + getPassageiros() : List<Passageiro> {readOnly}
+    + getSimbolo() : char → '@'
+  }
+
+  class Missao {
+    - {static} ORDEM_SORTEIO : Direction[]
+    - nave : Nave
+    - limites : MapLimits
+    - passageiros : List<Passageiro>
+    - asteroides : List<Asteroide>
+    - inimigos : List<Inimigo>
+    + Missao(nave : Nave, limites : MapLimits)
+    + adicionarPassageiro(p : Passageiro) : void
+    + adicionarAsteroide(a : Asteroide) : void
+    + adicionarInimigo(i : Inimigo) : void
+    + passageiroNaPosicao() : Passageiro
+    + embarcarPassageiroNaPosicao() : boolean
+    + moverInimigos(random : Random) : void
+    + verificaColisao() : boolean
+    + todosEmbarcados() : boolean
+    + naveNaPlataforma() : boolean
+    + posicaoOcupada(x : int, y : int) : boolean
+    + getNave() : Nave
+    + getLimites() : MapLimits
+    + getPassageiros() : List<Passageiro>
+    + getAsteroides() : List<Asteroide>
+    + getInimigos() : List<Inimigo>
+  }
+
+  class MapLimits {
+    - minX : int
+    - maxX : int
+    - minY : int
+    - maxY : int
+    + MapLimits(tamanho : int)
+    + contem(x : int, y : int) : boolean
+    + getMinX() : int
+    + getMaxX() : int
+    + getMinY() : int
+    + getMaxY() : int
+  }
+
+  enum Direction <<enumeration>> {
+    CIMA (0, -1)
+    BAIXO (0, +1)
+    ESQUERDA (-1, 0)
+    DIREITA (+1, 0)
+    --
+    - dx : int
+    - dy : int
+    + getDx() : int
+    + getDy() : int
+  }
+
+  enum Dificuldade <<enumeration>> {
+    FACIL (30 pts, 4 pass., 1 ast., 1 inim.)
+    MEDIO (20 pts, 5 pass., 2 ast., 2 inim.)
+    DIFICIL (15 pts, 5 pass., 3 ast., 3 inim.)
+    --
+    - pontuacaoInicial : int
+    - qtdPassageiros : int
+    - qtdAsteroides : int
+    - qtdInimigos : int
+    + getPontuacaoInicial() : int
+    + getQtdPassageiros() : int
+    + getQtdAsteroides() : int
+    + getQtdInimigos() : int
+    + {static} deString(s : String) : Dificuldade
+    + toString() : String
+  }
+
+  class Ranking {
+    - nome : String
+    - pontuacao : int
+    - dificuldade : Dificuldade
+    - passageirosColetados : int
+    - dataHora : String
+    - tempoJogo : long
+    + getNome() : String
+    + getPontuacao() : int
+    + getDificuldade() : Dificuldade
+    + getPassageirosColetados() : int
+    + getDataHora() : String
+    + getTempoJogo() : long
+  }
+  note as NotaOCP
+    **OCP / LSP**
+    Novo tipo de passageiro = nova subclasse
+    com getPontuacao() e getSimbolo().
+    Missao, Nave e MapRenderer tratam todos
+    como Passageiro (sem instanceof).
+  end note
+
+  note as NotaISP
+    **ISP / LSP**
+    Contrato único e pequeno: mover sem sair
+    dos limites. Nave e Inimigo respeitam a
+    mesma regra (Inimigo recebe direção sorteada
+    por Missao.moverInimigos).
+  end note
+
+  note as NotaDif
+    **OCP**
+    Os parâmetros ficam no próprio enum:
+    nova dificuldade = nova constante,
+    sem editar switch no serviço.
+  end note
+}
+
+' --- Realizações e heranças ---
+MapGrid ..|> Coordinates
+Passageiro --|> MapGrid
+Professor --|> Passageiro
+Engenheiro --|> Passageiro
+Astronauta --|> Passageiro
+Asteroide --|> MapGrid
+Inimigo --|> MapGrid
+Nave --|> MapGrid
+Inimigo ..|> Move
+Nave ..|> Move
+
+' --- Associações com multiplicidade ---
+Missao *-- "1" Nave : controla >
+Missao *-- "1" MapLimits : delimita >
+Missao *-- "0..*" Passageiro : aguardando resgate >
+Missao *-- "0..*" Asteroide : obstáculos >
+Missao *-- "0..*" Inimigo : perigos móveis >
+Nave o-- "0..capacidade" Passageiro : a bordo >
+
+' --- Dependências ---
+Move ..> Direction : usa
+Move ..> MapLimits : usa
+Ranking --> "1" Dificuldade
+
+@enduml

@@ -1,0 +1,77 @@
+@startuml diagrama-pacotes
+' Diagrama de pacotes — Missão Marte Unifor (refatoração SOLID)
+set separator none
+skinparam packageStyle folder
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam ArrowColor #444444
+skinparam package {
+  BorderColor #666666
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #B8A060
+}
+hide empty members
+
+title Missão Marte Unifor — Diagrama de pacotes
+
+package "solidexercicio10\n(main)" as root #EEF3FF {
+  class Main
+}
+
+package "solidexercicio10.presentation" as presentation #EEFAF0 {
+  class GameController
+  class ConsoleInput
+  class ConsoleDisplay
+  class MapRenderer
+}
+
+package "solidexercicio10.service" as service #FFF4EC {
+  class GameSession
+  class MissionGenerator
+  class RankingService
+  class GameResult
+  enum Game
+}
+
+package "solidexercicio10.repository" as repository #F3EEFF {
+  interface RankingRepository
+  class JsonRankingRepository
+
+  note as N2
+    Só Main conhece a implementação concreta.
+    service vê apenas a interface (DIP).
+  end note
+}
+
+package "solidexercicio10.model" as model #FAFAFA {
+  class Missao
+  class Nave
+  class Passageiro
+  class Ranking
+  class "..." as outros
+
+  note as N1
+    Núcleo do domínio:
+    não importa nenhum outro pacote.
+  end note
+}
+
+root ..> presentation : <<use>>
+root ..> service : <<create>>
+root ..> JsonRankingRepository : <<create>>
+
+presentation ..> service : <<use>>
+presentation ..> model : <<use>>
+
+service ..> model : <<use>>
+RankingService ..> RankingRepository : <<use>>\n(somente o contrato)
+
+JsonRankingRepository ..|> RankingRepository
+repository ..> model : <<use>>
+
+
+
+
+@enduml

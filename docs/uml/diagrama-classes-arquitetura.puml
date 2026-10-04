@@ -1,0 +1,243 @@
+@startuml diagrama-classes-arquitetura
+' Diagrama de classes da arquitetura completa (todas as camadas)
+' Missão Marte Unifor — refatoração SOLID
+set separator none
+skinparam classAttributeIconSize 0
+skinparam nodesep 50
+skinparam ranksep 80
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #444444
+  ArrowColor #444444
+}
+skinparam package {
+  BackgroundColor #F7F7F7
+  BorderColor #888888
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #B8A060
+}
+hide empty members
+scale 0.95
+
+title Missão Marte Unifor — Arquitetura refatorada (SOLID)
+
+package "solidexercicio10  (main)" as root #EEF3FF {
+  class Main {
+    + {static} main(args : String[]) : void
+  }
+}
+
+package "solidexercicio10.presentation" as presentation #EEFAF0 {
+  class GameController {
+    - entrada : ConsoleInput
+    - view : ConsoleDisplay
+    - mapaRenderer : MapRenderer
+    - rankingService : RankingService
+    - missaoFactory : MissionGenerator
+    + GameController(rankingService, missaoFactory, scanner : Scanner)
+    + executar() : void
+    - jogarPartida() : void
+    - exibirRanking() : void
+    - resetarRanking() : void
+    - finalizarComVitoria(partida : GameSession) : void
+  }
+
+  class ConsoleInput {
+    + {static} SEM_TECLA : char
+    - scanner : Scanner
+    + ConsoleInput(scanner : Scanner)
+    + lerLinha(prompt : String, padrao : String) : String
+    + lerNomePiloto() : String
+    + lerDificuldade() : Dificuldade
+    + lerTamanhoMapa() : int
+    + lerTecla() : char
+    + paraDirecao(tecla : char) : Optional<Direction>
+    + confirmar(pergunta : String) : boolean
+  }
+
+  class ConsoleDisplay {
+    + exibirBoasVindas() : void
+    + exibirMenu() : void
+    + exibirStatus(partida : GameSession) : void
+    + exibirResultado(r : GameResult) : void
+    + exibirEstatisticas(partida : GameSession, recorde : Optional<Ranking>) : void
+    + exibirRanking(ranking : List<Ranking>) : void
+    + exibirMensagem(texto : String) : void
+  }
+
+  class MapRenderer {
+    + desenhar(missao : Missao, pontuacao : int, piloto : String) : void
+    - simboloEm(missao : Missao, x : int, y : int) : char
+    - listarPassageiros(missao : Missao) : void
+  }
+}
+
+package "solidexercicio10.service" as service #FFF4EC {
+  class GameSession {
+    - missao : Missao
+    - piloto : String
+    - dificuldade : Dificuldade
+    - random : Random
+    - pontuacao : int
+    - movimentos : int
+    - inicioMillis : long
+    - fimMillis : long
+    - ativa : boolean
+    - vitoria : boolean
+    + GameSession(missao, piloto, dificuldade, random)
+    + moverNave(direcao : Direction) : GameResult
+    + embarcarPassageiro() : GameResult
+    + abortar() : void
+    + isAtiva() : boolean
+    + isVitoria() : boolean
+    + getPontuacao() : int
+    + getMovimentos() : int
+    + getTempoSegundos() : long
+    + getMissao() : Missao
+    + gerarRegistroRanking() : Ranking
+    - concluirTurno(r : GameResult) : void
+  }
+
+  class GameResult {
+    - eventos : List<Game>
+    - passageiroEmbarcado : Passageiro
+    - vidasRestantes : int
+    + adicionar(e : Game) : void
+    + getEventos() : List<Game>
+    + getPassageiroEmbarcado() : Passageiro
+    + getVidasRestantes() : int
+    ~ registrarEmbarque(p : Passageiro) : void
+    ~ registrarVidas(vidas : int) : void
+  }
+
+  enum Game <<enumeration>> {
+    PASSAGEIRO_EMBARCADO
+    SEM_PASSAGEIRO
+    NAVE_CHEIA
+    COLISAO
+    NAVE_DESTRUIDA
+    COMBUSTIVEL_ESGOTADO
+    RETORNE_A_PLATAFORMA
+    MISSAO_CUMPRIDA
+  }
+
+  class MissionGenerator {
+    - random : Random
+    + MissionGenerator(random : Random)
+    + criar(d : Dificuldade, limites : MapLimits) : Missao
+    - criarPassageiro(indice : int, x : int, y : int) : Passageiro
+    - posicaoLivreAleatoria(m : Missao) : int[]
+  }
+
+  class RankingService {
+    - {static} LIMITE : int = 5
+    - repository : RankingRepository
+    + RankingService(repository : RankingRepository)
+    + listarTop() : List<Ranking>
+    + getRecorde() : Optional<Ranking>
+    + isTopScore(pontuacao : int) : boolean
+    + registrar(e : Ranking) : boolean
+    + resetar() : void
+  }
+
+  note as NotaSRP
+    **SRP / testabilidade**: regras da partida
+    sem Scanner nem System.out. Retorna
+    GameResult; a apresentação decide
+    como exibir cada evento.
+  end note
+
+  note as NotaOCP
+    **OCP**: único lugar que faz
+    new Professor / Engenheiro / Astronauta.
+  end note
+
+  note as NotaDIP
+    **DIP**: depende só do contrato
+    RankingRepository. Trocar JSON por
+    banco ou memória não altera o serviço.
+    Regras (Top 5, recorde) ficam aqui,
+    não no repositório (**SRP**).
+  end note
+}
+
+package "solidexercicio10.repository" as repository #F3EEFF {
+  interface RankingRepository <<interface>> {
+    + carregar() : List<Ranking>
+    + salvar(ranking : List<Ranking>) : void
+    + limpar() : void
+  }
+
+  class JsonRankingRepository {
+    - caminho : Path
+    + JsonRankingRepository(arquivo : String)
+    + carregar() : List<Ranking>
+    + salvar(ranking : List<Ranking>) : void
+    + limpar() : void
+    - paraJson(ranking : List<Ranking>) : String
+    - deJson(json : String) : List<Ranking>
+  }
+
+  class MemoryRankingRepository <<teste>> {
+    - registros : List<Ranking>
+    + carregar() : List<Ranking>
+    + salvar(ranking : List<Ranking>) : void
+    + limpar() : void
+  }
+}
+
+package "solidexercicio10.model" as model #FAFAFA {
+  class Missao
+  class Nave
+  abstract class Passageiro
+  class Asteroide
+  class Inimigo
+  class MapLimits
+  enum Direction
+  enum Dificuldade
+  class Ranking
+
+  note as NotaModel
+    Detalhado em diagrama-classes-model.puml.
+    O pacote model não depende de nenhum outro pacote.
+  end note
+}
+
+
+' --- Composição feita pelo Main (composition root) ---
+Main ..> JsonRankingRepository : <<create>>
+Main ..> RankingService : <<create>>
+Main ..> MissionGenerator : <<create>>
+Main ..> GameController : <<create>>
+
+' --- Presentation ---
+GameController *-- ConsoleInput
+GameController *-- ConsoleDisplay
+GameController *-- MapRenderer
+GameController --> RankingService
+GameController --> MissionGenerator
+GameController ..> GameSession : <<create>> por partida
+ConsoleDisplay ..> GameResult
+MapRenderer ..> Missao
+
+' --- Service ---
+GameSession --> "1" Missao
+GameSession ..> GameResult : <<create>>
+GameResult --> "0..*" Game
+MissionGenerator ..> Missao : <<create>>
+RankingService --> "1" RankingRepository
+
+' --- Repository ---
+JsonRankingRepository ..|> RankingRepository
+MemoryRankingRepository ..|> RankingRepository
+RankingRepository ..> Ranking
+
+
+
+
+
+
+@enduml
